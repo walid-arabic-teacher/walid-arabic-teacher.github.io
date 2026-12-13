@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>امتحان اسم الآلة — الصف الأول الإعدادي | الوليد في اللغة العربية</title>
-<meta name="description" content="امتحان إلكتروني من ١٥ سؤال اختيار من متعدد على درس اسم الآلة — الصف الأول الإعدادي، الفصل الدراسي الأول. تصحيح فوري ودرجة مباشرة.">
+<meta name="description" content="امتحان إلكتروني من 15 سؤال اختيار من متعدد على درس اسم الآلة — الصف الأول الإعدادي، الفصل الدراسي الأول. تصحيح فوري ودرجة مباشرة.">
 <meta name="theme-color" content="#0b6146">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b6146'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23e8d69a' font-family='serif'%3E%D9%88%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,9 +142,9 @@ h1{font-size:20px;line-height:1.65;margin:0 0 6px;color:var(--green);font-weight
     <h1>امتحان اسم الآلة — الصف الأول الإعدادي، الفصل الدراسي الأول</h1>
     <p class="sub">خمسة عشر سؤالًا على درس اسم الآلة: أوزانه، وصياغته من الفعل، وإعرابه، والتمييز بينه وبين اسم المفعول والمصدر. اختر إجابة واحدة في كل سؤال، وبعد ما تخلص اضغط «صحّح الامتحان».</p>
     <ul class="chips">
-      <li class="chip">١٥ سؤالًا</li>
+      <li class="chip">15 سؤالًا</li>
       <li class="chip">اختيار من متعدد</li>
-      <li class="chip">الدرجة من ١٥</li>
+      <li class="chip">الدرجة من 15</li>
       <li class="chip">تصحيح فوري</li>
     </ul>
     <div class="field">
@@ -172,7 +172,7 @@ h1{font-size:20px;line-height:1.65;margin:0 0 6px;color:var(--green);font-weight
 
   <div class="result" id="result" aria-live="polite">
     <div class="score-row">
-      <div class="dial"><b id="scoreNum">٠</b><span>من ١٥</span></div>
+      <div class="dial"><b id="scoreNum">0</b><span>من 15</span></div>
       <div class="score-txt">
         <h2 id="resTitle"></h2>
         <p id="resSub"></p>
@@ -196,7 +196,7 @@ h1{font-size:20px;line-height:1.65;margin:0 0 6px;color:var(--green);font-weight
 
 <div class="dock">
   <div class="dock-in">
-    <div class="prog"><b id="answered">٠ من ١٥</b>أجبت</div>
+    <div class="prog"><b id="answered">0 من 15</b>أجبت</div>
     <button class="btn-go" id="go" type="button">صحّح الامتحان</button>
   </div>
 </div>
@@ -221,7 +221,7 @@ const QS=[
 ];
 const LET=["أ","ب","ج","د"];
 const WA="201210666741";
-const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const ar=n=>String(n);
 let picks=new Array(QS.length).fill(null), graded=false, askedOnce=false;
 const $=s=>document.querySelector(s);
 
@@ -237,7 +237,7 @@ $("#questions").innerHTML=QS.map((it,i)=>`
 const cards=[...document.querySelectorAll(".q")];
 function refresh(){
   const n=picks.filter(v=>v!==null).length;
-  $("#answered").textContent=ar(n)+" من ١٥";
+  $("#answered").textContent=ar(n)+" من 15";
   if(askedOnce){askedOnce=false;$("#go").textContent="صحّح الامتحان";}
 }
 $("#questions").addEventListener("change",e=>{
@@ -289,7 +289,7 @@ function grade(){
   });
   const pct=Math.round(score/QS.length*100);
   $("#scoreNum").textContent=ar(score);
-  $("#resTitle").textContent=name+"، درجتك "+ar(score)+" من ١٥";
+  $("#resTitle").textContent=name+"، درجتك "+ar(score)+" من 15";
   let msg;
   if(score===15) msg="ممتاز! إجاباتك كلها صحيحة، درس اسم الآلة ثابت معاك.";
   else if(score>=12) msg="مستوى جيد جدًا ("+ar(pct)+"%)، راجع الأخطاء البسيطة اللي تحت.";
@@ -304,7 +304,7 @@ function grade(){
   $("#go").textContent="تم التصحيح";
   $("#go").disabled=true;
   $("#result").scrollIntoView({behavior:"smooth",block:"start"});
-  $(".prog").innerHTML="<b>"+ar(score)+" من ١٥</b>درجتك";
+  $(".prog").innerHTML="<b>"+ar(score)+" من 15</b>درجتك";
 }
 $("#go").addEventListener("click",grade);
 $("#retry").addEventListener("click",()=>{
@@ -313,7 +313,7 @@ $("#retry").addEventListener("click",()=>{
   cards.forEach(c=>{c.classList.remove("graded","locked","flagged","sel");c.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel","ok","no"));c.querySelector(".qmark").innerHTML="";});
   $("#result").classList.remove("show");
   $("#go").disabled=false; $("#go").textContent="صحّح الامتحان";
-  $(".prog").innerHTML='<b id="answered">٠ من ١٥</b>أجبت';
+  $(".prog").innerHTML='<b id="answered">0 من 15</b>أجبت';
   $("#barFill").style.width="0";
   refresh();
   window.scrollTo({top:0,behavior:"smooth"});
