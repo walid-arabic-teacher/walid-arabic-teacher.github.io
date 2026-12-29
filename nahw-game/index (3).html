@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة النحو — الوليد في اللغة العربية</title>
+<meta name="theme-color" content="#0b3d66">
+<meta name="description" content="لعبة نحو تفاعلية للفصل والموبايل — سلسلة الوليد في اللغة العربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ============ شاشة البداية ============ -->
+  <section id="screen-start" class="screen is-active">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="#0b3d66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5.6A2.6 2.6 0 0 1 5.6 3H11v16.4H5.6A2.6 2.6 0 0 0 3 22z"/>
+          <path d="M21 5.6A2.6 2.6 0 0 0 18.4 3H13v16.4h5.4A2.6 2.6 0 0 1 21 22z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">الوليد في اللغة العربية</div>
+        <div class="brand-sub">أ/ وليد بن عادل</div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h1 class="hero-title">لعبة النحو</h1>
+      <p class="hero-sub">اختَر الصف والمحور، وجاوب قبل ما الوقت يخلص. تفتح من الموبايل وفي الفصل على البروجكتور.</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title"><span class="step">1</span> اختَر الصف</h2>
+      <div id="grade-list" class="grade-grid"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title"><span class="step">2</span> اختَر المحور</h2>
+      <div id="topic-list" class="chip-row"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title"><span class="step">3</span> عدد الأسئلة</h2>
+      <div id="length-list" class="chip-row"></div>
+    </div>
+
+    <button id="btn-start" class="btn btn-primary btn-xl">ابدأ اللعب</button>
+    <p id="start-note" class="note"></p>
+
+    <footer class="site-foot">
+      <span>سلسلة الوليد في اللغة العربية</span>
+      <span class="dot">•</span>
+      <span>01210666741</span>
+    </footer>
+  </section>
+
+  <!-- ============ شاشة اللعب ============ -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <button id="btn-quit" class="icon-btn" title="خروج من الجولة" aria-label="خروج">✕</button>
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="stat-label">سؤال</span>
+          <span class="stat-value"><span id="hud-index">1</span>/<span id="hud-total">10</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">نقاط</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+      </div>
+      <div class="timer" id="timer" aria-live="off">
+        <div class="timer-ring" id="timer-ring"><span id="timer-num">30</span></div>
+      </div>
+      <button id="btn-sound" class="icon-btn" title="الصوت" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+    </div>
+
+    <div class="progress" role="progressbar" aria-label="تقدم الجولة">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <article class="question-card" id="question-card">
+      <div class="q-topic" id="q-topic"></div>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+    </article>
+
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn btn-next" id="btn-next" hidden>السؤال التالي <span class="kbd">Enter</span></button>
+  </section>
+
+  <!-- ============ شاشة النتيجة ============ -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-stars" id="result-stars" aria-hidden="true"></div>
+      <h2 class="result-title" id="result-title">خلصت الجولة!</h2>
+      <div class="result-score"><span id="result-score">0</span><small>من <span id="result-max">0</span></small></div>
+      <p class="result-msg" id="result-msg"></p>
+      <div class="result-stats" id="result-stats"></div>
+
+      <div class="result-topics-wrap">
+        <h3 class="mini-title">نتيجتك في كل محور</h3>
+        <div id="result-topics" class="result-topics"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-replay" class="btn btn-primary">جولة تانية</button>
+        <button id="btn-review" class="btn btn-ghost">مراجعة الغلط</button>
+        <button id="btn-home" class="btn btn-ghost">الصفوف والمحاور</button>
+      </div>
+
+      <div id="review" class="review" hidden>
+        <h3 class="mini-title">الأسئلة اللي غلطت فيها</h3>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/app.js"></script>
+<!-- بنوك الأسئلة: كل صف في ملف لوحده. ضيف سطر <script> جديد لكل صف. -->
+<script src="banks/g6-t1.js"></script>
+<script>startApp();</script>
+</body>
+</html>
