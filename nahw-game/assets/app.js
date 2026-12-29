@@ -60,6 +60,21 @@
   }
 
   /* ---------------- الأصوات ---------------- */
+  var applauseEl = null;
+  function applause() {
+    if (!state.sound) return;
+    try {
+      if (!applauseEl) {
+        applauseEl = new Audio("assets/applause.wav?v=1");
+        applauseEl.preload = "auto";
+        applauseEl.volume = 0.55;
+      }
+      applauseEl.currentTime = 0;
+      var pr = applauseEl.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } catch (e) { /* الصوت مش أساسي */ }
+  }
+
   function beep(kind) {
     if (!state.sound) return;
     try {
@@ -94,9 +109,31 @@
   };
 
   /* ---------------- شاشة البداية ---------------- */
+  // لو فيه بنك واحد بس (صف واحد)، نخفي اختيار الصف ونفتح على الصف ده مباشرة
+  function singleGrade() { return state.banks.length <= 1; }
+
+  function renumberSteps() {
+    var panels = document.querySelectorAll("#screen-start .panel");
+    var n = 0;
+    for (var i = 0; i < panels.length; i++) {
+      if (panels[i].hidden) continue;
+      n++;
+      var st = panels[i].querySelector(".step");
+      if (st) st.textContent = n;
+    }
+  }
+
   function renderGrades() {
     var box = $("grade-list");
+    var panel = box.closest ? box.closest(".panel") : null;
     box.innerHTML = "";
+
+    if (singleGrade()) {
+      if (panel) panel.hidden = true;
+      renumberSteps();
+      return;
+    }
+    if (panel) panel.hidden = false;
 
     state.banks.forEach(function (bank) {
       var b = document.createElement("button");
@@ -121,6 +158,8 @@
         '<span class="g-badge">قريبًا</span>';
       box.appendChild(b);
     });
+
+    renumberSteps();
   }
 
   function selectBank(bank) {
@@ -313,7 +352,7 @@
       gained = 10 + Math.min(5, Math.round(state.remaining / 6));
       state.score += gained;
       $("hud-score").textContent = state.score;
-      beep("ok");
+      applause();
     } else {
       beep("no");
     }
@@ -478,7 +517,7 @@
     $("btn-sound").addEventListener("click", function () {
       state.sound = !state.sound;
       $("btn-sound").textContent = state.sound ? "🔊" : "🔇";
-      if (state.sound) beep("ok");
+      if (state.sound) applause();
     });
 
     document.addEventListener("keydown", function (e) {
