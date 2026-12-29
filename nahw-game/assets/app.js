@@ -65,7 +65,7 @@
     if (!state.sound) return;
     try {
       if (!applauseEl) {
-        applauseEl = new Audio("assets/applause.wav?v=1");
+        applauseEl = new Audio("assets/applause.wav?v=2");
         applauseEl.preload = "auto";
         applauseEl.volume = 0.55;
       }
